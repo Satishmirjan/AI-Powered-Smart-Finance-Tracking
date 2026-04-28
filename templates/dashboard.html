@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="container mt-5">
+    <h1 class="display-4">Your Financial Dashboard</h1>
+    <p class="lead">See your financial status at a glance.</p>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Total Expenses: ₹{{ total_expense }}</h3>
+        </div>
+        <div class="col-md-6">
+            <h3>Predicted Future Expenses: ₹{{ future_expense }}</h3>
+        </div>
+    </div>
+
+    <div class="table-responsive mt-5">
+        {{ table | safe }}
+    </div>
+
+    <div class="mt-5">
+        <h3>Add New Expense</h3>
+
+        <form method="POST" action="{{ url_for('dashboard') }}">
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" class="form-control" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" class="form-control" name="description" required>
+            </div>
+
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" step="0.01" class="form-control" name="amount" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Expense</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
